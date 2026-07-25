@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+  PRIMEHOUSE — contratos/porcontratante.html
+  Tela "Contratos do Locatário": lista TODOS os contratos (ativos e
+  cancelados) de um único contratante, aberta a partir do botão
+  "Visualizar Contratos" na pesquisa de locatários (tela do ADMIN).
+  Controller: ContratoController
+    GET /contrato/porcontratante/{usuarioCodigo}              -> "contratos/porcontratante :: conteudo"
+    GET /relatorios/contrato/porcontratante/{usuarioCodigo}    -> RelatoriosController (download do PDF único com todos os contratos)
+    GET /relatorios/contrato/{codigo}                          -> RelatoriosController (download do PDF de um único contrato)
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contratos do Locatário')}"></head>
+<body class="ph-layout">
+
+<div class="ph-sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="ph-wrapper">
+
+    <th:block th:replace="~{fragments/layout :: sidebar('usuarios-pesquisar')}"/>
+
+    <main class="ph-main">
+
+        <th:block th:replace="~{fragments/layout :: topbar('Locatários', 'Contratos do Locatário')}"/>
+        <th:block th:replace="~{fragments/layout :: notificacoes}"/>
+
+        <div class="ph-content">
+
+            <!-- ================================================================
+                 FRAGMENT: conteudo
+                 Controller: return "contratos/porcontratante :: conteudo"
+                 ================================================================ -->
+            <div th:fragment="conteudo">
+
+                <div class="ph-page-header ph-flex-between" style="flex-wrap:wrap;gap:1rem;">
+                    <div>
+                        <h1 class="ph-page-header__title"
+                            th:text="'Contratos de ' + ${contratante.nome}">Contratos do Locatário</h1>
+                        <p class="ph-page-header__subtitle"
+                           th:text="${#lists.size(contratos)} + ' contrato(s) encontrado(s) — como locatário e como proprietário'">
+                            0 contrato(s) encontrado(s)
+                        </p>
+                    </div>
+                    <div class="ph-page-header__actions">
+                        <a th:href="@{/relatorios/contrato/porcontratante/{c}(c=${contratante.codigo})}"
+                           class="ph-btn ph-btn--primary">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                            Baixar relatório com todos os contratos
+                        </a>
+                        <a th:href="@{/usuario/abrirpesquisar}" class="ph-btn ph-btn--outline">
+                            Voltar à pesquisa de locatários
+                        </a>
+                    </div>
+                </div>
+
+                <div th:each="contrato : ${contratos}" class="ph-card" style="margin-bottom:1.5rem;">
+                    <div class="ph-card__body">
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+                            <h3 th:text="'Contrato #' + ${contrato.codigo}">Contrato</h3>
+                            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                                <span th:if="${contrato.proprietario != null and contrato.proprietario.codigo == contratante.codigo}"
+                                      class="ph-badge ph-badge--blue">Imóvel do locatário (proprietário)</span>
+                                <span th:if="${contrato.contratante != null and contrato.contratante.codigo == contratante.codigo}"
+                                      class="ph-badge ph-badge--blue">Imóvel alugado por ele (contratante)</span>
+                                <span th:if="${contrato.ativo}" class="ph-badge ph-badge--green">Ativo</span>
+                                <span th:unless="${contrato.ativo}" class="ph-badge ph-badge--red">Cancelado</span>
+                            </div>
+                        </div>
+
+                        <p><strong>Imóvel:</strong>
+                            <span th:if="${contrato.imovel != null}"
+                                  th:text="${contrato.imovel.descricao} + ' — ' + ${contrato.imovel.cidade} + '/' + ${contrato.imovel.estado}"></span>
+                            <span th:if="${contrato.imovel == null}">Imóvel não encontrado</span>
+                        </p>
+                        <p><strong>Proprietário:</strong>
+                            <span th:text="${contrato.proprietario != null ? contrato.proprietario.nome : '—'}"></span>
+                        </p>
+                        <p><strong>Locatário (contratante):</strong>
+                            <span th:text="${contrato.contratante != null ? contrato.contratante.nome : '—'}"></span>
+                        </p>
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1.5rem;margin-top:0.75rem;">
+                            <p><strong>Início:</strong> <span th:text="${#temporals.format(contrato.dataInicioContrato, 'dd/MM/yyyy')}"></span></p>
+                            <p><strong>Término:</strong> <span th:text="${#temporals.format(contrato.dataFimContrato, 'dd/MM/yyyy')}"></span></p>
+                            <p><strong>Valor Mensal:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.valorMensal, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                            <p><strong>Total Pago:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.totalPago, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                            <p><strong>Meses Pagos:</strong> <span th:text="${contrato.mesesPagos}"></span></p>
+                        </div>
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1rem;margin-top:1rem;">
+                            <a th:href="@{/contrato/visualizar/{codigo}(codigo=${contrato.codigo})}"
+                               class="ph-btn ph-btn--outline">
+                                Ver detalhes do contrato
+                            </a>
+
+                            <a th:href="@{/relatorios/contrato/{codigo}(codigo=${contrato.codigo})}"
+                               class="ph-btn ph-btn--primary">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                                Baixar PDF deste contrato
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- /FRAGMENT: conteudo -->
+
+        </div><!-- /ph-content -->
+    </main>
+</div><!-- /ph-wrapper -->
+
+<th:block th:replace="~{fragments/layout :: scripts-base}"/>
+
+</body>
+</html>

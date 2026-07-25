@@ -1,0 +1,156 @@
+<!-- Relatório de pagamento do contrato — dados do proprietário (tabela imovel)
+     e do contratante (tabela usuario), usado no botão "Baixar novo relatório
+     de pagamento" da tela Meus Contratos. -->
+<jasperReport name="RelatoriodoPagamento" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="0" uuid="c2f7b7b1-2d3f-5b4f-ab3c-3f7b7b1c2f7b">
+	<style name="Detail" fontName="DejaVu Sans" fontSize="12.0"/>
+	<parameter name="P_CODIGO_CONTRATO" class="java.lang.Long"/>
+	<query language="SQL"><![CDATA[SELECT
+	c.codigo AS contrato_codigo,
+	c.valor_mensal,
+	c.total_pago,
+	c.meses_pagos,
+	c.ativo,
+	i.nomeproprietario AS imovel_proprietario_nome,
+	i.cpf_proprietario AS imovel_proprietario_cpf,
+	i.descricao AS imovel_descricao,
+	i.cidade AS imovel_cidade,
+	i.estado AS imovel_estado,
+	cont.nome_usuario AS contratante_nome,
+	cont.cpf AS contratante_cpf,
+	cont.email AS contratante_email,
+	cont.telefone AS contratante_telefone
+FROM contrato c
+JOIN imovel i ON i.codigo = c.imovel_codigo
+JOIN usuario cont ON cont.codigo = c.contratante_codigo
+WHERE c.codigo = $P{P_CODIGO_CONTRATO}]]></query>
+	<field name="contrato_codigo" class="java.lang.Long"/>
+	<field name="valor_mensal" class="java.math.BigDecimal"/>
+	<field name="total_pago" class="java.math.BigDecimal"/>
+	<field name="meses_pagos" class="java.lang.Integer"/>
+	<field name="ativo" class="java.lang.Boolean"/>
+	<field name="imovel_proprietario_nome" class="java.lang.String"/>
+	<field name="imovel_proprietario_cpf" class="java.lang.String"/>
+	<field name="imovel_descricao" class="java.lang.String"/>
+	<field name="imovel_cidade" class="java.lang.String"/>
+	<field name="imovel_estado" class="java.lang.String"/>
+	<field name="contratante_nome" class="java.lang.String"/>
+	<field name="contratante_cpf" class="java.lang.String"/>
+	<field name="contratante_email" class="java.lang.String"/>
+	<field name="contratante_telefone" class="java.lang.String"/>
+	<title height="80" splitType="Stretch">
+		<element kind="staticText" uuid="c2f7b7b1-0001-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="0" width="535" height="40" fontName="DejaVu Sans" fontSize="26.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Detail">
+			<text><![CDATA[Relatório de Pagamento]]></text>
+		</element>
+		<element kind="staticText" uuid="c2f7b7b1-0002-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="42" width="535" height="25" fontName="DejaVu Sans" fontSize="16.0" bold="true" hTextAlign="Center" style="Detail">
+			<text><![CDATA[PrimeHaus]]></text>
+		</element>
+	</title>
+	<detail>
+		<band height="330" splitType="Stretch">
+			<element kind="rectangle" uuid="c2f7b7b1-0100-5b4f-ab3c-3f7b7b1c2f7b" mode="Transparent" x="0" y="0" width="535" height="70" forecolor="#F2F0F0" style="Detail">
+				<pen lineStyle="Solid"/>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0101-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="0" width="200" height="20" forecolor="#140FA3" fontName="DejaVu Sans" bold="true" style="Detail">
+				<text><![CDATA[DADOS DO PAGAMENTO]]></text>
+			</element>
+			<element kind="line" uuid="c2f7b7b1-0102-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="22" width="535" height="1" forecolor="#8483E6" style="Detail"/>
+			<element kind="staticText" uuid="c2f7b7b1-0103-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="28" width="90" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Contrato:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0104-5b4f-ab3c-3f7b7b1c2f7b" x="90" y="28" width="90" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{contrato_codigo}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0105-5b4f-ab3c-3f7b7b1c2f7b" x="190" y="28" width="90" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Status:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0106-5b4f-ab3c-3f7b7b1c2f7b" x="280" y="28" width="120" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{ativo} ? "Ativo" : "Encerrado"]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0107-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="46" width="90" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Valor mensal:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0108-5b4f-ab3c-3f7b7b1c2f7b" x="90" y="46" width="90" height="15" fontName="DejaVu Sans" pattern="R$ #,##0.00" style="Detail">
+				<expression><![CDATA[$F{valor_mensal}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0109-5b4f-ab3c-3f7b7b1c2f7b" x="190" y="46" width="90" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Total pago:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0110-5b4f-ab3c-3f7b7b1c2f7b" x="280" y="46" width="120" height="15" fontName="DejaVu Sans" pattern="R$ #,##0.00" style="Detail">
+				<expression><![CDATA[$F{total_pago}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0111-5b4f-ab3c-3f7b7b1c2f7b" x="400" y="46" width="70" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Meses pagos:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0112-5b4f-ab3c-3f7b7b1c2f7b" x="470" y="46" width="65" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{meses_pagos}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="c2f7b7b1-0200-5b4f-ab3c-3f7b7b1c2f7b" mode="Transparent" x="0" y="90" width="535" height="100" forecolor="#F2F0F0" style="Detail">
+				<pen lineStyle="Solid"/>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0201-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="90" width="200" height="20" forecolor="#140FA3" fontName="DejaVu Sans" bold="true" style="Detail">
+				<text><![CDATA[DADOS DO PROPRIETÁRIO (Imóvel)]]></text>
+			</element>
+			<element kind="line" uuid="c2f7b7b1-0202-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="112" width="535" height="1" forecolor="#8483E6" style="Detail"/>
+			<element kind="staticText" uuid="c2f7b7b1-0203-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="118" width="80" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Nome:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0204-5b4f-ab3c-3f7b7b1c2f7b" x="80" y="118" width="200" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{imovel_proprietario_nome}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0205-5b4f-ab3c-3f7b7b1c2f7b" x="290" y="118" width="70" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[CPF:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0206-5b4f-ab3c-3f7b7b1c2f7b" x="360" y="118" width="175" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{imovel_proprietario_cpf}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0207-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="136" width="80" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Imóvel:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0208-5b4f-ab3c-3f7b7b1c2f7b" x="80" y="136" width="455" height="30" fontName="DejaVu Sans" textAdjust="StretchHeight" style="Detail">
+				<expression><![CDATA[$F{imovel_descricao}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0209-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="168" width="80" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Cidade/UF:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0210-5b4f-ab3c-3f7b7b1c2f7b" x="80" y="168" width="200" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{imovel_cidade} + "/" + $F{imovel_estado}]]></expression>
+			</element>
+			<element kind="rectangle" uuid="c2f7b7b1-0300-5b4f-ab3c-3f7b7b1c2f7b" mode="Transparent" x="0" y="200" width="535" height="90" forecolor="#F2F0F0" style="Detail">
+				<pen lineStyle="Solid"/>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0301-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="200" width="200" height="20" forecolor="#140FA3" fontName="DejaVu Sans" bold="true" style="Detail">
+				<text><![CDATA[DADOS DO CONTRATANTE (Usuário)]]></text>
+			</element>
+			<element kind="line" uuid="c2f7b7b1-0302-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="222" width="535" height="1" forecolor="#8483E6" style="Detail"/>
+			<element kind="staticText" uuid="c2f7b7b1-0303-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="228" width="80" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Nome:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0304-5b4f-ab3c-3f7b7b1c2f7b" x="80" y="228" width="200" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{contratante_nome}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0305-5b4f-ab3c-3f7b7b1c2f7b" x="290" y="228" width="70" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[CPF:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0306-5b4f-ab3c-3f7b7b1c2f7b" x="360" y="228" width="175" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{contratante_cpf}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0307-5b4f-ab3c-3f7b7b1c2f7b" x="0" y="246" width="80" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[E-mail:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0308-5b4f-ab3c-3f7b7b1c2f7b" x="80" y="246" width="200" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{contratante_email}]]></expression>
+			</element>
+			<element kind="staticText" uuid="c2f7b7b1-0309-5b4f-ab3c-3f7b7b1c2f7b" x="290" y="246" width="70" height="15" fontName="DejaVu Sans" style="Detail">
+				<text><![CDATA[Telefone:]]></text>
+			</element>
+			<element kind="textField" uuid="c2f7b7b1-0310-5b4f-ab3c-3f7b7b1c2f7b" x="360" y="246" width="175" height="15" fontName="DejaVu Sans" style="Detail">
+				<expression><![CDATA[$F{contratante_telefone}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="40" splitType="Stretch">
+		<element kind="textField" uuid="c2f7b7b1-0500-5b4f-ab3c-3f7b7b1c2f7b" x="140" y="10" width="255" height="20" forecolor="#000000" fontName="DejaVu Sans" fontSize="10.0" pattern="EEEEE dd MMMMM yyyy" hTextAlign="Right" style="Detail">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

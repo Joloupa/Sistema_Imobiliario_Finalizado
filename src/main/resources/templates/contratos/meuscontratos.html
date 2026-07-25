@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!--
+  PRIMEHOUSE — contratos/meuscontratos.html
+  Tela "Meus Contratos": separa os contratos em duas seções:
+    - Imóveis que Eu Aluguei      -> usuário logado é o CONTRATANTE
+    - Imóveis Alugados por Outros -> usuário logado é o PROPRIETÁRIO
+  Cada contrato mostra valor mensal, total pago, meses pagos, campo para
+  registrar pagamento e download do relatório de pagamento.
+  Controller: ContratoController
+    GET  /contrato/meuscontratos                              -> "contratos/meuscontratos :: conteudo"
+    POST /contrato/{codigo}/registrarpagamento?origem=meuscontratos
+    GET  /relatorios/contrato/{codigo}/pagamento               -> RelatoriosController (download do PDF)
+
+  OBS: o card de contrato é duplicado (não usa fragmento parametrizado
+  ~{::cardContrato(...)}) porque a combinação de th:each + th:replace com
+  fragmento parametrizado do mesmo arquivo causava o parâmetro chegar nulo
+  durante a renderização (instabilidade do Thymeleaf 3.1.5 nesse cenário).
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Meus Contratos')}"></head>
+<body class="ph-layout">
+
+<div class="ph-sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="ph-wrapper">
+
+    <th:block th:replace="~{fragments/layout :: sidebar('meus-contratos')}"/>
+
+    <main class="ph-main">
+
+        <th:block th:replace="~{fragments/layout :: topbar('Meus Contratos', 'Meus Contratos')}"/>
+        <th:block th:replace="~{fragments/layout :: notificacoes}"/>
+
+        <div class="ph-content">
+
+            <!-- ================================================================
+                 FRAGMENT: conteudo
+                 Controller: return "contratos/meuscontratos :: conteudo"
+                 ================================================================ -->
+            <div th:fragment="conteudo">
+
+                <div class="ph-page-header">
+                    <h1 class="ph-page-header__title">Meus Contratos</h1>
+                    <p class="ph-page-header__subtitle">
+                        Contratos separados entre imóveis que você alugou e imóveis seus alugados por outras pessoas
+                    </p>
+                </div>
+
+                <!-- ======================= SEÇÃO: Imóveis que Eu Aluguei ======================= -->
+                <div class="ph-flex-between" style="flex-wrap:wrap;gap:1rem;margin:1.5rem 0 1rem;">
+                    <h2 style="font-size:1.25rem;font-weight:700;color:var(--ph-text-primary, #1f2937);margin:0;">Imóveis que Eu Aluguei</h2>
+                    <a th:if="${!#lists.isEmpty(contratosComoContratante)}"
+                       th:href="@{/relatorios/meuscontratos/contratante}"
+                       class="ph-btn ph-btn--outline">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                        Baixar relatório único destes imóveis
+                    </a>
+                </div>
+                <p class="ph-page-header__subtitle" style="margin-bottom:1rem;">
+                    Contratos em que você é o contratante (locatário)
+                </p>
+
+                <div th:if="${#lists.isEmpty(contratosComoContratante)}" class="ph-card" style="margin-bottom:1.5rem;">
+                    <div class="ph-card__body">
+                        <p>Você ainda não alugou nenhum imóvel.</p>
+                    </div>
+                </div>
+
+                <div th:each="contrato : ${contratosComoContratante}" class="ph-card" style="margin-bottom:1.5rem;">
+                    <div class="ph-card__body">
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+                            <h3 th:text="'Contrato #' + ${contrato.codigo}">Contrato</h3>
+                            <span th:if="${contrato.ativo}" class="ph-badge ph-badge--green">Ativo</span>
+                            <span th:unless="${contrato.ativo}" class="ph-badge ph-badge--red">Cancelado</span>
+                        </div>
+
+                        <p><strong>Imóvel:</strong>
+                            <span th:if="${contrato.imovel != null}"
+                                  th:text="${contrato.imovel.descricao} + ' — ' + ${contrato.imovel.cidade} + '/' + ${contrato.imovel.estado}"></span>
+                            <span th:if="${contrato.imovel == null}">Imóvel não encontrado</span>
+                        </p>
+                        <p><strong>Proprietário:</strong>
+                            <span th:text="${contrato.proprietario != null ? contrato.proprietario.nome : '—'}"></span>
+                        </p>
+                        <p><strong>Contratante:</strong>
+                            <span th:text="${contrato.contratante != null ? contrato.contratante.nome : '—'}"></span>
+                        </p>
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1.5rem;margin-top:0.75rem;">
+                            <p><strong>Valor Mensal:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.valorMensal, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                            <p><strong>Total Pago:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.totalPago, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                            <p><strong>Meses Pagos:</strong> <span th:text="${contrato.mesesPagos}"></span></p>
+                        </div>
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1rem;margin-top:1rem;">
+                            <!-- Registrar pagamento só é permitido para o contratante (quem paga o
+                                 aluguel); o proprietário apenas acompanha/recebe, não registra. -->
+                            <form th:if="${contrato.ativo}" method="post"
+                                  th:action="@{/contrato/{codigo}/registrarpagamento(codigo=${contrato.codigo})}">
+                                <input type="hidden" name="origem" value="meuscontratos"/>
+                                <button type="submit" class="ph-btn ph-btn--outline">
+                                    Registrar pagamento do mês
+                                </button>
+                            </form>
+
+                            <a th:href="@{/relatorios/contrato/{codigo}/pagamento(codigo=${contrato.codigo})}"
+                               class="ph-btn ph-btn--primary">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                                Baixar novo relatório de pagamento
+                            </a>
+
+                            <a th:href="@{/contrato/visualizar/{codigo}(codigo=${contrato.codigo})}"
+                               class="ph-btn ph-btn--outline">
+                                Ver detalhes do contrato
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ======================= SEÇÃO: Imóveis Alugados por Outros ======================= -->
+                <div class="ph-flex-between" style="flex-wrap:wrap;gap:1rem;margin:2rem 0 1rem;">
+                    <h2 style="font-size:1.25rem;font-weight:700;color:var(--ph-text-primary, #1f2937);margin:0;">Imóveis Alugados por Outras Pessoas</h2>
+                    <a th:if="${!#lists.isEmpty(contratosComoProprietario)}"
+                       th:href="@{/relatorios/meuscontratos/proprietario}"
+                       class="ph-btn ph-btn--outline">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                        Baixar relatório único destes imóveis e contratos
+                    </a>
+                </div>
+                <p class="ph-page-header__subtitle" style="margin-bottom:1rem;">
+                    Contratos em que você é o proprietário do imóvel
+                </p>
+
+                <div th:if="${#lists.isEmpty(contratosComoProprietario)}" class="ph-card" style="margin-bottom:1.5rem;">
+                    <div class="ph-card__body">
+                        <p>Nenhum imóvel seu está alugado no momento.</p>
+                    </div>
+                </div>
+
+                <div th:each="contrato : ${contratosComoProprietario}" class="ph-card" style="margin-bottom:1.5rem;">
+                    <div class="ph-card__body">
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+                            <h3 th:text="'Contrato #' + ${contrato.codigo}">Contrato</h3>
+                            <span th:if="${contrato.ativo}" class="ph-badge ph-badge--green">Ativo</span>
+                            <span th:unless="${contrato.ativo}" class="ph-badge ph-badge--red">Cancelado</span>
+                        </div>
+
+                        <p><strong>Imóvel:</strong>
+                            <span th:if="${contrato.imovel != null}"
+                                  th:text="${contrato.imovel.descricao} + ' — ' + ${contrato.imovel.cidade} + '/' + ${contrato.imovel.estado}"></span>
+                            <span th:if="${contrato.imovel == null}">Imóvel não encontrado</span>
+                        </p>
+                        <p><strong>Proprietário:</strong>
+                            <span th:text="${contrato.proprietario != null ? contrato.proprietario.nome : '—'}"></span>
+                        </p>
+                        <p><strong>Contratante:</strong>
+                            <span th:text="${contrato.contratante != null ? contrato.contratante.nome : '—'}"></span>
+                        </p>
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1.5rem;margin-top:0.75rem;">
+                            <p><strong>Valor Mensal:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.valorMensal, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                            <p><strong>Total Pago:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.totalPago, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                            <p><strong>Meses Pagos:</strong> <span th:text="${contrato.mesesPagos}"></span></p>
+                        </div>
+
+                        <div class="ph-flex-between" style="flex-wrap:wrap;gap:1rem;margin-top:1rem;">
+                            <!-- Aqui o usuário logado é o PROPRIETÁRIO: ele apenas acompanha/recebe,
+                                 não registra pagamento (quem paga é o contratante). Ele pode, porém,
+                                 cancelar o contrato do seu imóvel. -->
+                            <a th:href="@{/relatorios/contrato/{codigo}/pagamento(codigo=${contrato.codigo})}"
+                               class="ph-btn ph-btn--primary">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                                Baixar novo relatório de pagamento
+                            </a>
+
+                            <a th:href="@{/contrato/visualizar/{codigo}(codigo=${contrato.codigo})}"
+                               class="ph-btn ph-btn--outline">
+                                Ver detalhes do contrato
+                            </a>
+
+                            <form th:if="${contrato.ativo}" method="post"
+                                  th:action="@{/contrato/{codigo}/cancelar(codigo=${contrato.codigo})}"
+                                  onsubmit="return confirm('Cancelar este contrato? O imóvel voltará a ficar disponível.');">
+                                <input type="hidden" name="origem" value="meuscontratos"/>
+                                <button type="submit" class="ph-btn ph-btn--danger">Cancelar Contrato</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <!-- /FRAGMENT: conteudo -->
+
+        </div><!-- /ph-content -->
+    </main>
+</div><!-- /ph-wrapper -->
+
+<th:block th:replace="~{fragments/layout :: scripts-base}"/>
+
+</body>
+</html>

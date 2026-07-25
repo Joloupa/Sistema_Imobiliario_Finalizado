@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  PRIMEHOUSE — imoveis/cadastro-sucesso.html
+  Tela de confirmação exibida após o cadastro bem-sucedido de um imóvel
+  Spring MVC + Thymeleaf + HTMX
+  Controller: return "imoveis/cadastro-sucesso :: conteudo"
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Imóvel Cadastrado')}"></head>
+<body class="ph-layout">
+
+<!-- Overlay mobile -->
+<div class="ph-sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="ph-wrapper">
+
+    <!-- ── Sidebar ── -->
+    <th:block th:replace="~{fragments/layout :: sidebar('imoveis-cadastrar')}"/>
+
+    <!-- ── Área principal ── -->
+    <main class="ph-main">
+
+        <!-- Topbar -->
+        <th:block th:replace="~{fragments/layout :: topbar('Imóveis', 'Cadastro concluído')}"/>
+
+        <!-- Notificações flash (toast SweetAlert2, caso exista) -->
+        <th:block th:replace="~{fragments/layout :: notificacoes}"/>
+
+        <!-- Conteúdo -->
+        <div class="ph-content">
+
+            <!-- ================================================================
+                 FRAGMENT: conteudo
+                 Controller: return "imoveis/cadastro-sucesso :: conteudo"
+                 ================================================================ -->
+            <div th:fragment="conteudo" class="ph-flex-center" style="min-height:60vh;">
+                <div class="ph-card" style="max-width:560px;width:100%;text-align:center;">
+
+                    <div class="ph-card__body" style="padding:3rem 2rem;">
+
+                        <!-- Ícone de sucesso -->
+                        <div style="
+                            width:80px;height:80px;
+                            background:var(--ph-success-light);
+                            border-radius:50%;
+                            display:flex;align-items:center;justify-content:center;
+                            margin:0 auto 1.5rem;
+                        ">
+                            <svg viewBox="0 0 24 24" fill="currentColor"
+                                 style="width:42px;height:42px;color:var(--ph-success);">
+                                <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                        </div>
+
+                        <h2 style="font-size:var(--ph-font-size-xl);font-weight:700;color:var(--ph-text);margin-bottom:.75rem;">
+                            Imóvel cadastrado com sucesso!
+                        </h2>
+
+                        <p style="color:var(--ph-text-muted);font-size:var(--ph-font-size-base);margin-bottom:2rem;">
+                            Os dados do imóvel foram salvos e já estão disponíveis para consulta no sistema.
+                        </p>
+
+                        <div class="ph-flex-center ph-gap-3" style="flex-wrap:wrap;">
+                            <a th:href="@{/imovel/abrirpesquisar}" class="ph-btn ph-btn--outline">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                                Voltar para a lista de imóveis
+                            </a>
+                            <a th:href="@{/imovel/cadastrar}" class="ph-btn ph-btn--primary">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                                Cadastrar outro imóvel
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- /FRAGMENT: conteudo -->
+
+        </div><!-- /ph-content -->
+    </main>
+</div><!-- /ph-wrapper -->
+
+<th:block th:replace="~{fragments/layout :: scripts-base}"/>
+
+</body>
+</html>

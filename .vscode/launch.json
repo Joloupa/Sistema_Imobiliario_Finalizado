@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-SistemaAluguelImovelApplication<sistemaAluguelImovel>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "web.sistemaAluguelImovel.SistemaAluguelImovelApplication",
+            "projectName": "sistemaAluguelImovel",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

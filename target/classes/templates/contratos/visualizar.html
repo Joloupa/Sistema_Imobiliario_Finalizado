@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  PRIMEHOUSE — contratos/visualizar.html
+  Tela de visualização de um contrato já assinado
+  Spring MVC + Thymeleaf
+  Controller: ContratoController
+    GET  /contrato/visualizar/{codigo}            -> "contratos/visualizar :: conteudo"
+    POST /contrato/{codigo}/registrarpagamento    -> ContratoService.registrarPagamento(...)
+    GET  /relatorios/contrato/{codigo}             -> RelatoriosController (download do PDF)
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Visualizar Contrato')}"></head>
+<body class="ph-layout">
+
+<div class="ph-sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="ph-wrapper">
+
+    <th:block th:replace="~{fragments/layout :: sidebar('imoveis-pesquisar')}"/>
+
+    <main class="ph-main">
+
+        <th:block th:replace="~{fragments/layout :: topbar('Contratos', 'Visualizar Contrato')}"/>
+        <th:block th:replace="~{fragments/layout :: notificacoes}"/>
+
+        <div class="ph-content">
+
+            <!-- ================================================================
+                 FRAGMENT: conteudo
+                 Controller: return "contratos/visualizar :: conteudo"
+                 ================================================================ -->
+            <div th:fragment="conteudo">
+
+                <div class="ph-page-header ph-flex-between" style="flex-wrap:wrap;gap:1rem;">
+                    <div>
+                        <h1 class="ph-page-header__title" th:text="'Contrato #' + ${contrato.codigo}">Contrato</h1>
+                        <p class="ph-page-header__subtitle">Dados do contrato, do imóvel e das partes envolvidas</p>
+                    </div>
+                    <div class="ph-page-header__actions">
+                        <a th:href="@{/relatorios/contrato/{codigo}(codigo=${contrato.codigo})}"
+                           class="ph-btn ph-btn--primary">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                            Baixar Contrato PDF
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ph-card" style="margin-bottom:1.5rem;">
+                    <div class="ph-card__body">
+                        <h3 style="margin-bottom:1rem;">Dados do Contrato</h3>
+                        <p><strong>Status:</strong>
+                            <span th:if="${contrato.ativo}" class="ph-badge ph-badge--green">Ativo</span>
+                            <span th:unless="${contrato.ativo}" class="ph-badge ph-badge--red">Cancelado</span>
+                        </p>
+                        <p><strong>Início:</strong> <span th:text="${#temporals.format(contrato.dataInicioContrato, 'dd/MM/yyyy')}"></span></p>
+                        <p><strong>Término:</strong> <span th:text="${#temporals.format(contrato.dataFimContrato, 'dd/MM/yyyy')}"></span></p>
+                        <p><strong>Valor mensal:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.valorMensal, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                        <p><strong>Total pago:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.totalPago, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                        <p><strong>Meses pagos:</strong> <span th:text="${contrato.mesesPagos}"></span></p>
+
+                        <div th:if="${contrato.ativo}" style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem;">
+                            <form method="post"
+                                  th:action="@{/contrato/{codigo}/registrarpagamento(codigo=${contrato.codigo})}">
+                                <button type="submit" class="ph-btn ph-btn--outline">Registrar pagamento do mês</button>
+                            </form>
+
+                            <form method="post"
+                                  th:action="@{/contrato/{codigo}/cancelar(codigo=${contrato.codigo})}"
+                                  onsubmit="return confirm('Cancelar este contrato? O imóvel voltará a ficar disponível.');">
+                                <button type="submit" class="ph-btn ph-btn--danger">Cancelar Contrato</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ph-card" style="margin-bottom:1.5rem;">
+                    <div class="ph-card__body">
+                        <h3 style="margin-bottom:1rem;">Dados do Imóvel</h3>
+                        <p><strong>Código:</strong> <span th:text="${contrato.imovel.codigo}"></span></p>
+                        <p><strong>Tipo:</strong> <span th:text="${contrato.imovel.tipoImovel}"></span></p>
+                        <p><strong>Descrição:</strong> <span th:text="${contrato.imovel.descricao}"></span></p>
+                        <p><strong>Bairro:</strong> <span th:text="${contrato.imovel.bairro}"></span></p>
+                        <p><strong>Cidade/UF:</strong> <span th:text="${contrato.imovel.cidade} + '/' + ${contrato.imovel.estado}"></span></p>
+                        <p><strong>Número:</strong> <span th:text="${contrato.imovel.numero}"></span></p>
+                        <p><strong>CEP:</strong> <span th:text="${contrato.imovel.cep}"></span></p>
+                        <p><strong>Valor do aluguel:</strong> <span th:text="'R$ ' + ${#numbers.formatDecimal(contrato.imovel.valorAluguel, 1, 'POINT', 2, 'COMMA')}"></span></p>
+                        <p><strong>Proprietário:</strong> <span th:text="${contrato.imovel.proprietario}"></span></p>
+                        <p><strong>CPF do proprietário:</strong> <span th:text="${contrato.imovel.cpfProprietario}"></span></p>
+                    </div>
+                </div>
+
+                <div class="ph-flex-between" style="gap:1.5rem;flex-wrap:wrap;">
+                    <div class="ph-card" style="flex:1;min-width:280px;">
+                        <div class="ph-card__body">
+                            <h3 style="margin-bottom:1rem;">Proprietário</h3>
+                            <p><strong>Nome:</strong> <span th:text="${contrato.proprietario.nome}"></span></p>
+                            <p><strong>CPF:</strong> <span th:text="${contrato.proprietario.cpf}"></span></p>
+                            <p><strong>E-mail:</strong> <span th:text="${contrato.proprietario.email}"></span></p>
+                            <p><strong>Telefone:</strong> <span th:text="${contrato.proprietario.telefone}"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="ph-card" style="flex:1;min-width:280px;">
+                        <div class="ph-card__body">
+                            <h3 style="margin-bottom:1rem;">Contratante</h3>
+                            <p><strong>Nome:</strong> <span th:text="${contrato.contratante.nome}"></span></p>
+                            <p><strong>CPF:</strong> <span th:text="${contrato.contratante.cpf}"></span></p>
+                            <p><strong>E-mail:</strong> <span th:text="${contrato.contratante.email}"></span></p>
+                            <p><strong>Telefone:</strong> <span th:text="${contrato.contratante.telefone}"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /FRAGMENT: conteudo -->
+
+        </div><!-- /ph-content -->
+    </main>
+</div><!-- /ph-wrapper -->
+
+<th:block th:replace="~{fragments/layout :: scripts-base}"/>
+
+</body>
+</html>

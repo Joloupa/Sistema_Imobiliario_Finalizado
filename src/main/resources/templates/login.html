@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+  PRIMEHOUSE — login.html
+  Tela de autenticação do sistema
+  Spring MVC + Thymeleaf + Spring Security
+  Controller: LoginController -> GET /login -> return "login"
+  Autenticação processada pelo Spring Security (POST /login, configurado em SecurityConfig)
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entrar')}"></head>
+<body class="ph-layout" style="display:block;">
+
+<!-- ===================================================================
+     Página standalone (sem sidebar/topbar), pois o usuário ainda não
+     está autenticado. Reaproveita apenas a identidade visual (fontes,
+     cores, componentes ph-*) definidos em primehouse.css / style.css.
+     =================================================================== -->
+<div style="
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1.5rem;
+    background:linear-gradient(135deg, var(--ph-primary) 0%, var(--ph-primary-dark) 100%);
+">
+
+    <div style="width:100%;max-width:420px;">
+
+        <!-- Marca PRIMEHOUSE -->
+        <div class="ph-flex-center ph-gap-3" style="margin-bottom:1.75rem;">
+            <div class="ph-sidebar__logo-icon" style="width:44px;height:44px;">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+            </div>
+            <div style="text-align:left;">
+                <div style="font-weight:900;font-size:1.15rem;letter-spacing:.5px;color:var(--ph-white);">PRIMEHOUSE</div>
+                <div style="font-size:var(--ph-font-size-xs);color:rgba(255,255,255,.8);">Sistema Imobiliário</div>
+            </div>
+        </div>
+
+        <!-- Cartão de login -->
+        <div class="ph-card" style="box-shadow:var(--ph-shadow-lg);">
+            <div class="ph-card__body" style="padding:2.25rem 2rem;">
+
+                <h1 style="font-size:var(--ph-font-size-xl);font-weight:700;color:var(--ph-text);margin-bottom:.25rem;">
+                    Bem-vindo de volta
+                </h1>
+                <p style="color:var(--ph-text-muted);font-size:var(--ph-font-size-sm);margin-bottom:1.75rem;">
+                    Entre com suas credenciais para acessar o sistema
+                </p>
+
+                <!-- Mensagem de erro (credenciais inválidas) -->
+                <div th:if="${erro}" class="ph-alert ph-alert--danger ph-mb-6">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    <div class="ph-alert__content">
+                        <div class="ph-alert__title">Não foi possível entrar</div>
+                        <div style="font-size:var(--ph-font-size-xs);">Usuário ou senha inválidos. Verifique os dados e tente novamente.</div>
+                    </div>
+                </div>
+
+                <!-- Mensagem informativa (logout realizado) -->
+                <div th:if="${logout}" class="ph-alert ph-alert--info ph-mb-6">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <div class="ph-alert__content">
+                        <div class="ph-alert__title">Sessão encerrada</div>
+                        <div style="font-size:var(--ph-font-size-xs);">Você saiu do sistema com segurança.</div>
+                    </div>
+                </div>
+
+                <!-- Formulário de autenticação -->
+                <!-- Submetido diretamente para o filtro de autenticação do Spring Security (POST /login) -->
+                <form th:action="@{/login}" method="post">
+
+                    <div class="ph-form-group">
+                        <label class="ph-form-label" for="username">
+                            Usuário <span class="required">*</span>
+                        </label>
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               class="ph-form-control"
+                               placeholder="Digite seu usuário"
+                               autocomplete="username"
+                               autofocus
+                               required/>
+                    </div>
+
+                    <div class="ph-form-group">
+                        <label class="ph-form-label" for="password">
+                            Senha <span class="required">*</span>
+                        </label>
+                        <div style="position:relative;">
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="ph-form-control"
+                                   placeholder="Digite sua senha"
+                                   autocomplete="current-password"
+                                   style="padding-right:2.75rem;"
+                                   required/>
+                            <button type="button"
+                                    id="btnAlternarSenha"
+                                    aria-label="Mostrar ou ocultar senha"
+                                    style="
+                                        position:absolute;top:0;right:0;bottom:0;
+                                        width:2.75rem;
+                                        display:flex;align-items:center;justify-content:center;
+                                        background:transparent;border:none;cursor:pointer;
+                                        color:var(--ph-text-muted);
+                                    ">
+                                <svg id="iconeSenhaVisivel" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;">
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8a3 3 0 100 6 3 3 0 000-6z"/>
+                                </svg>
+                                <svg id="iconeSenhaOculta" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;display:none;">
+                                    <path d="M12 6.5c1.63 0 3.16.39 4.51 1.09l1.65-1.65 1.41 1.41-16 16-1.41-1.41 2.17-2.17C2.68 18.36 1.27 16.5.5 14.5 2.23 9.61 6.5 6.5 11.5 6.5h.5zm-.5 2C7 8.66 3.32 11.34 2 14.5c.7 1.66 1.86 3.05 3.31 4.06l2.05-2.05a5 5 0 016.2-6.2l1.5-1.5A9.7 9.7 0 0012 8.5h-.5zm.5 2.5a3 3 0 012.83 4L11.5 11.5a3 3 0 01.5-.5z"/>
+                                    <path d="M20.98 14.5c-.53 1.33-1.36 2.53-2.41 3.51l1.41 1.41c1.35-1.28 2.42-2.85 3.02-4.42-.62-1.62-1.72-3.22-3.13-4.5l-1.42 1.42c.98.86 1.78 1.9 2.53 2.58z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ph-flex-between" style="margin:.25rem 0 1.5rem;">
+                        <span></span>
+                        <a href="#" id="linkEsqueciSenha" style="font-size:var(--ph-font-size-xs);color:var(--ph-primary);font-weight:600;text-decoration:none;">
+                            Esqueci minha senha
+                        </a>
+                    </div>
+
+                    <button type="submit" class="ph-btn ph-btn--primary" style="width:100%;justify-content:center;">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>
+                        Entrar
+                    </button>
+
+                </form>
+
+                <p style="text-align:center;margin-top:1.25rem;font-size:var(--ph-font-size-sm);">
+                    Ainda não tem conta? <a th:href="@{/cadastro}" style="color:var(--ph-primary);font-weight:600;">Cadastre-se</a>
+                </p>
+
+            </div>
+        </div>
+
+        <p style="text-align:center;color:rgba(255,255,255,.8);font-size:var(--ph-font-size-xs);margin-top:1.5rem;">
+            &copy; 2025 PRIMEHOUSE — Sistema Imobiliário
+        </p>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js" defer></script>
+
+<script>
+    // ── Alternar visibilidade da senha ─────────────────────────────────
+    document.getElementById('btnAlternarSenha').addEventListener('click', function () {
+        var campo = document.getElementById('password');
+        var mostrar = document.getElementById('iconeSenhaVisivel');
+        var ocultar = document.getElementById('iconeSenhaOculta');
+        var visivel = campo.type === 'text';
+
+        campo.type = visivel ? 'password' : 'text';
+        mostrar.style.display = visivel ? 'inline-block' : 'none';
+        ocultar.style.display = visivel ? 'none' : 'inline-block';
+    });
+
+    // ── Link "Esqueci minha senha" (apenas visual, sem fluxo implementado) ──
+    document.getElementById('linkEsqueciSenha').addEventListener('click', function (e) {
+        e.preventDefault();
+        if (window.Swal) {
+            Swal.fire({
+                text: 'A recuperação de senha ainda não está disponível. Entre em contato com o administrador do sistema.',
+                icon: 'info',
+                timer: 4000,
+                timerProgressBar: true,
+                showConfirmButton: false,
+                toast: true,
+                position: 'top-end'
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

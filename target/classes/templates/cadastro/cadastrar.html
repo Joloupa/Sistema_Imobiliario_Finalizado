@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  PRIMEHOUSE — cadastro/cadastrar.html
+  Autocadastro público de usuário comum (papel USUARIO)
+  Controller: CadastroController -> GET/POST /cadastro
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Criar conta')}"></head>
+<body class="ph-layout" style="display:block;">
+
+<div style="
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1.5rem;
+    background:linear-gradient(135deg, var(--ph-primary) 0%, var(--ph-primary-dark) 100%);
+">
+
+    <div style="width:100%;max-width:460px;">
+
+        <div class="ph-flex-center ph-gap-3" style="margin-bottom:1.75rem;">
+            <div class="ph-sidebar__logo-icon" style="width:44px;height:44px;">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+            </div>
+            <div style="text-align:left;">
+                <div style="font-weight:900;font-size:1.15rem;letter-spacing:.5px;color:var(--ph-white);">PRIMEHOUSE</div>
+                <div style="font-size:var(--ph-font-size-xs);color:rgba(255,255,255,.8);">Sistema Imobiliário</div>
+            </div>
+        </div>
+
+        <div class="ph-card" style="box-shadow:var(--ph-shadow-lg);">
+            <div class="ph-card__body" style="padding:2.25rem 2rem;">
+
+                <h1 style="font-size:var(--ph-font-size-xl);font-weight:700;color:var(--ph-text);margin-bottom:.25rem;">
+                    Criar conta
+                </h1>
+                <p style="color:var(--ph-text-muted);font-size:var(--ph-font-size-sm);margin-bottom:1.75rem;">
+                    Cadastre-se como usuário comum: cadastre imóveis, pesquise e assine contratos.
+                </p>
+
+                <form th:action="@{/cadastro}" th:object="${cadastroDTOInput}" method="post">
+
+                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                    <div class="ph-form-group">
+                        <label class="ph-form-label" for="nome">Nome <span class="required">*</span></label>
+                        <input type="text" id="nome" th:field="*{nome}" class="ph-form-control" required/>
+                        <div class="ph-form-error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+                    </div>
+
+                    <div class="ph-form-group">
+                        <label class="ph-form-label" for="email">E-mail <span class="required">*</span></label>
+                        <input type="email" id="email" th:field="*{email}" class="ph-form-control" required/>
+                        <div class="ph-form-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="ph-form-group">
+                        <label class="ph-form-label" for="nomeUsuarioPapel">Nome de usuário <span class="required">*</span></label>
+                        <input type="text" id="nomeUsuarioPapel" th:field="*{nomeUsuarioPapel}" class="ph-form-control" required/>
+                        <div class="ph-form-error" th:if="${#fields.hasErrors('nomeUsuarioPapel')}" th:errors="*{nomeUsuarioPapel}"></div>
+                    </div>
+
+                    <div class="ph-form-group">
+                        <label class="ph-form-label" for="senha">Senha <span class="required">*</span></label>
+                        <input type="password" id="senha" th:field="*{senha}" class="ph-form-control" required/>
+                        <div class="ph-form-error" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}"></div>
+                    </div>
+
+                    <div class="ph-form-group">
+                        <label class="ph-form-label" for="data">Data de nascimento <span class="required">*</span></label>
+                        <input type="date" id="data" th:field="*{data}" class="ph-form-control" required/>
+                        <div class="ph-form-error" th:if="${#fields.hasErrors('data')}" th:errors="*{data}"></div>
+                    </div>
+
+                    <button type="submit" class="ph-btn ph-btn--primary" style="width:100%;justify-content:center;margin-top:.5rem;">
+                        Cadastrar
+                    </button>
+
+                </form>
+
+                <p style="text-align:center;margin-top:1.25rem;font-size:var(--ph-font-size-sm);">
+                    Já tem uma conta? <a th:href="@{/login}" style="color:var(--ph-primary);font-weight:600;">Entrar</a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

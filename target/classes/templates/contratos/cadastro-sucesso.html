@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  PRIMEHOUSE — contratos/cadastro-sucesso.html
+  Tela de confirmação exibida após a assinatura bem-sucedida de um contrato
+  Spring MVC + Thymeleaf + HTMX
+  Controller: return "contratos/cadastro-sucesso :: conteudo"
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contrato Assinado')}"></head>
+<body class="ph-layout">
+
+<div class="ph-sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="ph-wrapper">
+
+    <th:block th:replace="~{fragments/layout :: sidebar('imoveis-pesquisar')}"/>
+
+    <main class="ph-main">
+
+        <th:block th:replace="~{fragments/layout :: topbar('Contratos', 'Contrato assinado')}"/>
+        <th:block th:replace="~{fragments/layout :: notificacoes}"/>
+
+        <div class="ph-content">
+
+            <!-- ================================================================
+                 FRAGMENT: conteudo
+                 Controller: return "contratos/cadastro-sucesso :: conteudo"
+                 ================================================================ -->
+            <div th:fragment="conteudo" class="ph-flex-center" style="min-height:60vh;">
+                <div class="ph-card" style="max-width:560px;width:100%;text-align:center;">
+
+                    <div class="ph-card__body" style="padding:3rem 2rem;">
+
+                        <!-- Ícone de sucesso -->
+                        <div style="
+                            width:80px;height:80px;
+                            background:var(--ph-success-light);
+                            border-radius:50%;
+                            display:flex;align-items:center;justify-content:center;
+                            margin:0 auto 1.5rem;
+                        ">
+                            <svg viewBox="0 0 24 24" fill="currentColor"
+                                 style="width:42px;height:42px;color:var(--ph-success);">
+                                <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                        </div>
+
+                        <h2 style="font-size:var(--ph-font-size-xl);font-weight:700;color:var(--ph-text);margin-bottom:.75rem;">
+                            Contrato cadastrado com sucesso!
+                        </h2>
+
+                        <p style="color:var(--ph-text-muted);font-size:var(--ph-font-size-base);margin-bottom:2rem;">
+                            O contrato foi registrado e o imóvel agora está marcado como Alugado.
+                        </p>
+
+                        <div class="ph-flex-center ph-gap-3" style="flex-wrap:wrap;">
+                            <a th:if="${codigo != null}" th:href="@{/relatorios/contrato/{codigo}(codigo=${codigo})}" class="ph-btn ph-btn--primary" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                                Emitir contrato
+                            </a>
+                            <a th:if="${codigo != null}" th:href="@{/contrato/visualizar/{codigo}(codigo=${codigo})}" class="ph-btn ph-btn--outline">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+                                Ver contrato
+                            </a>
+                            <a th:href="@{/imovel/abrirpesquisar}" class="ph-btn ph-btn--outline">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                                Voltar para a lista de imóveis
+                            </a>
+                            <a th:href="@{/}" class="ph-btn ph-btn--outline">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h1v7c0 .55.45 1 1 1h4v-4h2v4h4c.55 0 1-.45 1-1v-7h1c.41 0 .65-.47.4-.8l-9-11c-.19-.25-.51-.25-.71 0l-9 11c-.24.33-.01.8.4.8z"/></svg>
+                                Ir para o Dashboard
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- /FRAGMENT: conteudo -->
+
+        </div><!-- /ph-content -->
+    </main>
+</div><!-- /ph-wrapper -->
+
+<th:block th:replace="~{fragments/layout :: scripts-base}"/>
+
+</body>
+</html>

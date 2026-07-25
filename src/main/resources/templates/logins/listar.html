@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+  PRIMEHOUSE — logins/listar.html
+  Listagem de logins cadastrados no sistema (acesso exclusivo ADMIN)
+  Controller: LoginsController -> GET /logins
+-->
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Logins Cadastrados')}"></head>
+<body class="ph-layout">
+
+<div class="ph-sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="ph-wrapper">
+
+    <th:block th:replace="~{fragments/layout :: sidebar('logins')}"/>
+
+    <main class="ph-main">
+
+        <th:block th:replace="~{fragments/layout :: topbar('Logins', 'Logins Cadastrados')}"/>
+
+        <th:block th:replace="~{fragments/layout :: notificacoes}"/>
+
+        <div class="ph-content">
+
+            <div class="ph-page-header">
+                <h1 class="ph-page-header__title">Logins Cadastrados</h1>
+                <p class="ph-page-header__subtitle">Todos os nomes de usuário registrados no sistema (acesso exclusivo do administrador)</p>
+            </div>
+
+            <div class="ph-card">
+
+                <div class="ph-card__header">
+                    <div>
+                        <div class="ph-card__title">Logins</div>
+                        <div class="ph-card__subtitle" th:text="${#lists.size(logins)} + ' registro(s)'">0 registros</div>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(logins)}" class="ph-empty">
+                    <div class="ph-empty__title">Nenhum login cadastrado</div>
+                </div>
+
+                <div class="ph-table-wrapper" th:if="${!#lists.isEmpty(logins)}">
+                    <table class="ph-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Login (nome de usuário)</th>
+                                <th>Data de cadastro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="login : ${logins}">
+                                <td th:text="${login.codigo}">1</td>
+                                <td th:text="${login.nomeUsuario}">usuario</td>
+                                <td th:text="${#temporals.format(login.dataCadastro, 'dd/MM/yyyy HH:mm')}">01/01/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts-base}"/>
+
+</body>
+</html>

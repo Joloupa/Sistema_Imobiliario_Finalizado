@@ -1,0 +1,249 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="Waves" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="0" uuid="e9bb1a27-f975-4aa4-98f9-75524c5daafa">
+	<property name="com.jaspersoft.studio.data.sql.tables" value="aW1vdmVsIEFTICwxMiwyNCw1Zjk4NjY3MS05MTMwLTQwNTUtOTQxOC04NmNhNzUxZWQzZDU7"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<style name="Title" fontName="Arial" fontSize="26.0" bold="true"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="18.0"/>
+	<style name="Column header" forecolor="#FFFFFF" fontName="Arial" fontSize="12.0" bold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12.0"/>
+	<query language="SQL"><![CDATA[SELECT codigo,
+	nomeproprietario,
+	tipoimovel,
+	valoraluguel,
+	bairro,
+	cidade,
+	estado,
+	descricao,
+	statusimovel,
+	data_cadastro,
+	status
+FROM imovel
+ORDER BY imovel.nomeproprietario ASC]]></query>
+	<field name="codigo" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="nomeproprietario" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nomeproprietario"/>
+		<property name="com.jaspersoft.studio.field.label" value="nomeproprietario"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="tipoimovel" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipoimovel"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipoimovel"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="valoraluguel" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="valoraluguel"/>
+		<property name="com.jaspersoft.studio.field.label" value="valoraluguel"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="bairro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="bairro"/>
+		<property name="com.jaspersoft.studio.field.label" value="bairro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="cidade" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cidade"/>
+		<property name="com.jaspersoft.studio.field.label" value="cidade"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="descricao" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descricao"/>
+		<property name="com.jaspersoft.studio.field.label" value="descricao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="statusimovel" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="statusimovel"/>
+		<property name="com.jaspersoft.studio.field.label" value="statusimovel"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="data_cadastro" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="data_cadastro"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_cadastro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<field name="status" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="status"/>
+		<property name="com.jaspersoft.studio.field.label" value="status"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="imovel"/>
+	</field>
+	<title height="109" splitType="Stretch">
+		<element kind="staticText" uuid="524767a9-e7e5-4041-9b08-5a7210b38e22" x="0" y="0" width="555" height="59" fontName="URW Gothic" fontSize="37.0" bold="true" italic="false" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Relatório do Imóvel]]></text>
+		</element>
+		<element kind="staticText" uuid="bd605e96-6228-492c-9dd6-f33258081a5a" x="117" y="50" width="321" height="37" fontName="URW Gothic" fontSize="26.0" bold="true" hTextAlign="Center" style="SubTitle">
+			<text><![CDATA[PrimeHaus]]></text>
+		</element>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<detail>
+		<band height="417" splitType="Stretch">
+			<element kind="frame" uuid="5d75be3e-ea39-4b96-baf8-b49497315044" x="116" y="17" width="458" height="284" style="Title">
+				<element kind="textField" uuid="740d9887-e71f-4f70-81de-167dfb9176b9" x="1" y="20" width="60" height="16" markup="none">
+					<expression><![CDATA[$F{codigo}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c7189c78-be4f-48ed-bdd9-643d6173ad21"/>
+				</element>
+				<element kind="textField" uuid="d4a82071-3d2c-4695-9990-dda197e927d0" x="270" y="180" width="110" height="15">
+					<expression><![CDATA[$F{nomeproprietario}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="56af0989-08d4-408d-9cdb-56e617d9de0f"/>
+				</element>
+				<element kind="textField" uuid="094a53aa-f6b5-4675-ae52-e5a56ac75d7c" x="0" y="40" width="70" height="15">
+					<expression><![CDATA[$F{tipoimovel}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c3e15f3f-f69d-4564-bb20-b1e5ec4b342a"/>
+				</element>
+				<element kind="textField" uuid="e3900be1-3704-4378-bf69-3974b4e785e5" x="270" y="260" width="77" height="15">
+					<expression><![CDATA[$F{valoraluguel}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1f49ba66-4895-4e8f-a166-f599e8503164"/>
+				</element>
+				<element kind="textField" uuid="4fa4961e-10ed-4008-b441-92c28707f02b" x="0" y="180" width="59" height="15">
+					<expression><![CDATA[$F{bairro}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8c06a83e-62d5-4cd9-85b9-4a167f1a561f"/>
+				</element>
+				<element kind="textField" uuid="cc902486-3490-40b9-aceb-3dfbe4a576ca" x="0" y="200" width="59" height="15">
+					<expression><![CDATA[$F{cidade}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="21113415-d13b-492d-83a4-8c19b777968b"/>
+				</element>
+				<element kind="textField" uuid="6826b050-f325-4e61-9738-ba450fad2aa5" x="0" y="220" width="59" height="15">
+					<expression><![CDATA[$F{estado}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1d654f46-ccbb-406e-8615-08479745e6ac"/>
+				</element>
+				<element kind="textField" uuid="b75c04f1-2a6f-43d7-952c-a6f19e0fc06c" x="0" y="340" width="72" height="15">
+					<expression><![CDATA[$F{descricao}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9a3d4350-b830-41d1-b039-aa057d367b72"/>
+				</element>
+				<element kind="textField" uuid="335c87a1-50d7-4071-a729-f36211ef1ce2" x="-1" y="60" width="110" height="15">
+					<expression><![CDATA[$F{statusimovel}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7267503b-28e1-4721-ad83-7a8d04f4330e"/>
+				</element>
+				<element kind="textField" uuid="96b65396-76c5-40c3-8c96-2f1ddfbad51f" x="0" y="100" width="110" height="15">
+					<expression><![CDATA[$F{data_cadastro}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e6902fc7-903a-4338-ac77-66109b853a69"/>
+				</element>
+				<element kind="textField" uuid="3f2b9183-7551-4e4c-a5a4-925b5dca36d3" x="-1" y="80" width="72" height="15" markup="none">
+					<expression><![CDATA[$F{status}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="43c6f8ed-cd73-4acc-b2fc-92b61ff12fa5"/>
+				</element>
+				<element kind="image" uuid="50c0284e-19ac-499d-bb02-13752aceb210" x="143" y="-17" width="279" height="143" scaleImage="FillFrame" fill="Solid">
+					<expression><![CDATA["/home/joaopc/Downloads/ChatGPT Image 5 de jul. de 2026, 11_50_01.png"]]></expression>
+					<box padding="0">
+						<pen lineWidth="23.25" lineStyle="Solid"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+				</element>
+			</element>
+			<element kind="frame" uuid="eb0fefed-b830-492b-a0c9-ec23411537a7" mode="Transparent" x="-20" y="17" width="595" height="400" backcolor="#666666">
+				<element kind="staticText" uuid="aa9a4e47-eb4f-4b29-a179-91bf3bdc002e" stretchType="NoStretch" mode="Opaque" x="20" y="21" width="50" height="15" forecolor="#030303" markup="none" hTextAlign="Left">
+					<text><![CDATA[Código:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c7189c78-be4f-48ed-bdd9-643d6173ad21"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<box>
+						<pen lineColor="#FFFFFF"/>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+					</box>
+				</element>
+				<element kind="staticText" uuid="f14e0071-1331-47ab-a820-8efc83cb726b" x="290" y="180" width="100" height="15">
+					<text><![CDATA[Nome proprietário:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="56af0989-08d4-408d-9cdb-56e617d9de0f"/>
+				</element>
+				<element kind="staticText" uuid="15e8fecd-b23a-4b1d-b0ad-39cdff8cf85d" x="20" y="40" width="90" height="15">
+					<text><![CDATA[Tipo imóvel:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c3e15f3f-f69d-4564-bb20-b1e5ec4b342a"/>
+				</element>
+				<element kind="staticText" uuid="80d8d481-4a3f-4dca-a93c-cff4fbd8af21" x="290" y="260" width="90" height="15">
+					<text><![CDATA[Valor aluguel:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1f49ba66-4895-4e8f-a166-f599e8503164"/>
+				</element>
+				<element kind="staticText" uuid="565f15a5-b640-4c9b-8a35-67d7d325a7c9" x="20" y="180" width="41" height="15">
+					<text><![CDATA[Bairro:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8c06a83e-62d5-4cd9-85b9-4a167f1a561f"/>
+				</element>
+				<element kind="staticText" uuid="c85fcf9e-fdc9-49ce-9e10-35ca42e45f5c" x="20" y="200" width="41" height="15">
+					<text><![CDATA[Cidade:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="21113415-d13b-492d-83a4-8c19b777968b"/>
+				</element>
+				<element kind="staticText" uuid="9b4c9f6e-b693-41a7-ae7f-67daaac32785" x="20" y="220" width="41" height="15">
+					<text><![CDATA[Estado:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1d654f46-ccbb-406e-8615-08479745e6ac"/>
+				</element>
+				<element kind="staticText" uuid="c6a4a989-eb60-4441-b86c-0b2884c184a1" x="20" y="340" width="90" height="15">
+					<text><![CDATA[Descrição:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9a3d4350-b830-41d1-b039-aa057d367b72"/>
+				</element>
+				<element kind="staticText" uuid="efe35eca-f994-4919-8e7c-cbc8083ee604" x="20" y="60" width="90" height="15">
+					<text><![CDATA[Status imóvel:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7267503b-28e1-4721-ad83-7a8d04f4330e"/>
+				</element>
+				<element kind="staticText" uuid="b8516a89-ef38-466e-ac69-1eb4174a08bd" x="20" y="100" width="90" height="15">
+					<text><![CDATA[Data cadastro:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e6902fc7-903a-4338-ac77-66109b853a69"/>
+				</element>
+				<element kind="staticText" uuid="6acde133-3115-4b69-8144-d0e87bed62be" x="20" y="80" width="90" height="15">
+					<text><![CDATA[Status:]]></text>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="43c6f8ed-cd73-4acc-b2fc-92b61ff12fa5"/>
+				</element>
+				<element kind="rectangle" uuid="7cc58f47-11c2-471e-ba82-096414ed4e4b" mode="Transparent" x="9" y="-17" width="251" height="143" forecolor="#F2F0F0">
+					<pen lineStyle="Solid"/>
+				</element>
+				<element kind="staticText" uuid="d73960c8-4230-46c7-ae81-c267aae1c580" key="" x="10" y="-17" width="100" height="30" forecolor="#140FA3" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[DADOS GERAIS]]></text>
+				</element>
+				<element kind="rectangle" uuid="dd2c8744-634d-47d3-a068-acd161b98f36" mode="Transparent" x="9" y="141" width="251" height="143" forecolor="#F2F0F0">
+					<pen lineStyle="Solid"/>
+				</element>
+				<element kind="staticText" uuid="2d3af028-0ba7-44de-84db-107b071aa1b9" x="9" y="141" width="100" height="30" forecolor="#140FA3" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[LOCALIZAÇÃO]]></text>
+				</element>
+				<element kind="rectangle" uuid="519a4dc0-313c-480b-97ac-02f25b12d1ee" mode="Transparent" x="280" y="140" width="279" height="69" forecolor="#F2F0F0">
+					<pen lineStyle="Solid"/>
+				</element>
+				<element kind="staticText" uuid="b887ea61-079e-4a4c-a50a-3e7903363825" x="280" y="141" width="100" height="30" forecolor="#140FA3" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[PROPRIETÁRIO]]></text>
+				</element>
+				<element kind="rectangle" uuid="dd8573eb-ebae-42cd-b8b4-8c0637771263" mode="Transparent" x="280" y="220" width="279" height="63" forecolor="#F2F0F0">
+					<pen lineStyle="Solid"/>
+				</element>
+				<element kind="staticText" uuid="c839501f-b555-4dfb-b782-9231f408043a" x="280" y="220" width="70" height="30" forecolor="#140FA3" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[VALORES]]></text>
+				</element>
+				<element kind="rectangle" uuid="cb8cd172-a017-4111-b349-1194d2fc15c1" mode="Transparent" x="9" y="300" width="549" height="99" forecolor="#F2F0F0">
+					<pen lineStyle="Solid"/>
+				</element>
+				<element kind="staticText" uuid="99f3ffa6-bbc8-425c-a8ad-b355b52f1d71" x="8" y="300" width="302" height="30" forecolor="#140FA3" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[DESCRIÇÃO DO IMOVEL E DAS SUAS CARACTERISTICAS]]></text>
+				</element>
+				<element kind="line" uuid="f0a590e4-f2a5-4bdf-a580-ba2f52ecbf73" x="20" y="330" width="530" height="1" forecolor="#8483E6"/>
+				<element kind="line" uuid="26456638-33c5-4370-80f4-0247703531eb" x="290" y="250" width="259" height="1" forecolor="#8483E6"/>
+				<element kind="line" uuid="0736886e-8f10-41d0-a4dd-13f107344aee" x="289" y="170" width="259" height="1" forecolor="#8483E6"/>
+				<element kind="line" uuid="30f98042-a3f1-45ba-aadf-8a0349567fdf" x="20" y="170" width="225" height="1" forecolor="#8483E6"/>
+				<element kind="line" uuid="f66b1268-3f55-4cfb-825f-5f085ef20bcf" x="20" y="13" width="225" height="1" forecolor="#8483E6"/>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="58" splitType="Stretch">
+		<element kind="textField" uuid="f8570c2f-4404-4725-885a-4eb3c26abb4a" x="140" y="20" width="131" height="20" forecolor="#000000" fontSize="12.0" pattern="EEEEE dd MMMMM yyyy" bold="false" hTextAlign="Right" style="Column header">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="staticText" uuid="fce324aa-31f5-453a-a957-28bc6f740c75" x="0" y="20" width="140" height="20" forecolor="#000000" fontSize="12.0" bold="false" style="Column header">
+			<text><![CDATA[Waves Title Report]]></text>
+		</element>
+		<element kind="textField" uuid="c7dc458a-9f8b-4878-987e-b66739fcdfe6" x="355" y="20" width="100" height="20" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="114b4702-4f6b-4cf7-9a3b-ebc3c7216f2d" x="455" y="20" width="100" height="20" evaluationTime="Report" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[" de  " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>
